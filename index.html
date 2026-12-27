@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7C0B11">
+<title>New Aggarwal Sweets - Billing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="pageStyle">@page{size:80mm auto;margin:2mm}</style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ORNATE CREST SVG SYMBOL -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="nasCrest">
+      <circle cx="50" cy="50" r="45" fill="#6E090F" stroke="#E9C265" stroke-width="2"/>
+      <circle cx="50" cy="50" r="39" fill="none" stroke="#E9C265" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+      <path d="M50 3 C53 10,59 8,58 14 C64 13,68 18,65 23 C71 24,73 30,69 34 C75 37,75 44,70 46 C75 50,74 57,69 59 C72 64,69 70,64 71 C65 77,60 81,55 80 C54 86,46 86,45 80 C40 81,35 77,36 71 C31 70,28 64,31 59 C26 57,25 50,30 46 C25 44,25 37,31 34 C27 30,29 24,35 23 C32 18,36 13,42 14 C41 8,47 10,50 3 Z"
+            fill="none" stroke="#F0C969" stroke-width="1.3" opacity="0.85" transform="translate(50 50) scale(1.06) translate(-50 -45)"/>
+      <circle cx="50" cy="50" r="32" fill="#7C0B11" stroke="#F3D17A" stroke-width="1.8"/>
+      <text x="50" y="57" text-anchor="middle" fill="#F6D98B" font-family="Georgia,serif" font-weight="700" font-size="24" letter-spacing="-1">NAS</text>
+    </g>
+  </defs>
+</svg>
+
+<!-- ROYAL HERITAGE LOGIN PAGE -->
+<div id="loginGate" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+  <div class="login-shell">
+    <div class="login-brand">
+      <img class="login-crest" id="loginCrestImg" alt="New Aggarwal Sweets Logo">
+      <h1 id="loginBrand">New Aggarwal Sweets</h1>
+      <div class="tag" id="loginTag">Purity | Variety | Quality</div>
+    </div>
+    <div class="login-card">
+      <div class="login-card-top"></div>
+      <form id="loginForm" class="login-body" autocomplete="off">
+        <h2 class="login-title" id="loginHeading">Staff Login</h2>
+        <p class="login-sub">Enter your Unique ID &amp; password to open billing.</p>
+        <div id="loginErr" class="login-err" role="alert"></div>
+        <label class="f">Unique ID
+          <div class="in-icon-wrap">
+            <svg class="in-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <input id="loginId" type="text" placeholder="Enter your ID" autocomplete="username" autocapitalize="none" required>
+          </div>
+        </label>
+        <label class="f">Password
+          <div class="in-icon-wrap pw-wrap">
+            <svg class="in-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="loginPw" type="password" placeholder="Enter password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="pwToggle">Show</button>
+          </div>
+        </label>
+        <button class="login-btn" type="submit">Sign In</button>
+      </form>
+      <div class="login-foot">
+        <div id="loginAddr">New Aggarwal Sweet, Mahipalpur, Choti Red Light Ka Aga (Vasant Kunj Road)</div>
+        <strong id="loginPhone">Ph: 8800475701, 9910973066</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="fixed-header" id="fixedHeader">
+    <header class="top">
+      <div class="top-in">
+        <div class="brand-row">
+          <img class="crest" id="headerCrestImg" alt="NAS Logo">
+          <div class="brand-text">
+            <div class="brand-title" id="brandName"><span>New Aggarwal</span><span>Sweets</span></div>
+            <span class="brand-tag" id="brandTag">PURITY | VARIETY | QUALITY</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="user-badge" id="userBadge">
+            <span class="status-dot"></span>
+            <span id="activeUserLbl">Admin</span>
+          </div>
+          <button class="logout-icon-btn" id="logoutBtn" type="button" title="Logout / Lock" aria-label="Logout" style="display:none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs-wrap">
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" data-view="bill" aria-selected="true">New Bill</button>
+        <button class="tab" role="tab" data-view="items" aria-selected="false">Items</button>
+        <button class="tab" role="tab" data-view="history" aria-selected="false">Bills</button>
+        <button class="tab" role="tab" data-view="settings" aria-selected="false">Settings</button>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <!-- NEW BILL -->
+    <section id="v-bill" class="view on">
+      <div class="bill-meta-card">
+        <div class="meta-line"><strong>Bill No:</strong> <span id="mNo">#1</span></div>
+        <div class="meta-line"><strong>Date:</strong> <span id="mDate"></span></div>
+        <div class="quick-cust-row">
+          <label for="quickCust">Customer:</label>
+          <input id="quickCust" type="text" placeholder="Enter customer name (optional)" autocomplete="off">
+        </div>
+        <button class="meta-edit-btn" id="editMetaBtn" type="button" aria-label="Edit bill details">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr" for="search">Search sweets and snacks</label>
+        <input id="search" type="search" placeholder="Search sweets &amp; snacks... (e.g., Kaju Katli)" autocomplete="off">
+        <button class="search-icon-btn" id="voiceBtn" type="button" title="Voice search" aria-label="Voice search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+        </button>
+      </div>
+
+      <div class="cats" id="cats" role="tablist" aria-label="Categories"></div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <!-- ITEMS -->
+    <section id="v-items" class="view">
+      <h2 class="section-title">Item Creation &amp; Menu</h2>
+      <div class="panel">
+        <form id="itemForm" class="form-row" autocomplete="off">
+          <input type="hidden" id="itemId">
+          <label class="f" style="flex:2">Item name<input id="itemName" type="text" placeholder="e.g. Kaju Katli" required></label>
+          <label class="f">Category
+            <select id="itemCat">
+              <option value="barfi">Barfi &amp; Katli</option>
+              <option value="ladoo">Ladoos</option>
+              <option value="bengali">Bengali Sweets</option>
+              <option value="namkeen">Namkeen &amp; Snacks</option>
+              <option value="milk">Milk Sweets</option>
+            </select>
+          </label>
+          <label class="f">UQC (unit)
+            <select id="itemUqc">
+              <option value="KG">KG &ndash; Kilogram</option>
+              <option value="GM">GM &ndash; Gram</option>
+              <option value="PCS">PCS &ndash; Pieces</option>
+              <option value="LTR">LTR &ndash; Litre</option>
+              <option value="BOX">BOX &ndash; Box</option>
+              <option value="PKT">PKT &ndash; Packet</option>
+              <option value="DZN">DZN &ndash; Dozen</option>
+              <option value="PLT">PLT &ndash; Plate</option>
+            </select>
+          </label>
+          <label class="f">Rate (&#8377;)<input id="itemRate" type="number" min="0" step="any" inputmode="decimal" placeholder="0" required></label>
+          <button class="btn pri" type="submit" id="itemSave">Add Item</button>
+          <button class="btn" type="button" id="itemCancel" hidden>Cancel</button>
+        </form>
+        <div class="scroll">
+          <table class="tbl" id="itemTbl">
+            <thead><tr><th>Item</th><th>Cat</th><th>Unit</th><th class="num">Rate</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BILLS DASHBOARD -->
+    <section id="v-history" class="view">
+      <h2 class="section-title">Sales Dashboard &amp; Bills</h2>
+      <div class="panel">
+        <div class="form-row" style="margin-bottom:0">
+          <label class="f">From<input id="hFrom" type="date"></label>
+          <label class="f">To<input id="hTo" type="date"></label>
+          <button class="btn" id="hToday" type="button">Today</button>
+          <button class="btn pri" id="hCsv" type="button">CSV</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="sCount">0</b><span>Total Bills</span></div>
+          <div class="stat"><b id="sTotal">&#8377;0</b><span>Total Revenue</span></div>
+          <div class="stat"><b id="sAvg">&#8377;0</b><span>Avg Bill</span></div>
+          <div class="stat"><b id="sTop" style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">-</b><span>Top Item</span></div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>Item-wise Sale</h3>
+          <div class="scroll"><table class="tbl" id="sumTbl"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="panel">
+          <h3>Saved Bills</h3>
+          <div class="scroll"><table class="tbl" id="billTbl"><thead><tr><th>No</th><th>Date</th><th>Customer</th><th class="num">Total</th><th></th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="v-settings" class="view">
+      <h2 class="section-title">Settings &amp; Security</h2>
+      <div class="two">
+        <div class="panel">
+          <h3>Shop Details on Printout</h3>
+          <div class="form-row">
+            <label class="f" style="flex-basis:100%">Shop name<input id="sShop" type="text"></label>
+            <label class="f" style="flex-basis:100%">Tagline<input id="sTag" type="text" placeholder="PURITY | VARIETY | QUALITY"></label>
+            <label class="f" style="flex-basis:100%">Address<input id="sAddr" type="text"></label>
+            <label class="f" style="flex-basis:100%">Phone number(s)<input id="sPhone" type="text" inputmode="tel"></label>
+            <label class="f">Bill footer<input id="sFoot" type="text"></label>
+            <label class="f">Next bill no<input id="sNext" type="number" min="1" step="1"></label>
+            <label class="f">Paper size
+              <select id="sPaper">
+                <option value="58">Thermal 58 mm</option>
+                <option value="80">Thermal 80 mm</option>
+                <option value="A4">A4 sheet</option>
+              </select>
+            </label>
+          </div>
+          <p class="help" style="padding-left:0">Changes save automatically and appear on every printed bill.</p>
+        </div>
+        <div class="panel">
+          <h3>Printer Help</h3>
+          <ul class="help">
+            <li><b>Laptop:</b> press <b>SAVE &amp; PRINT BILL</b> and select your printer (or launch Chrome with <code>--kiosk-printing</code>).</li>
+            <li><b>Mobile:</b> open this file in Chrome and print via your Bluetooth/thermal printer service app.</li>
+            <li>Match the paper size above to your roll.</li>
+          </ul>
+          <h3 style="margin-top:16px">Backup &amp; Restore</h3>
+          <div class="row">
+            <button class="btn" id="bkSave" type="button">Download Backup</button>
+            <label class="btn" for="bkLoad">Restore Backup</label>
+            <input id="bkLoad" type="file" accept="application/json" class="sr">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Mobile Login &amp; User Accounts (Local Database)</h3>
+        <p class="help" style="padding-left:0;margin-top:0">Credentials are stored locally as salted SHA-256 hashes.</p>
+        <label class="chk">
+          <input type="checkbox" id="sRequireDesktop">
+          Also require login on laptop / desktop
+        </label>
+        <form id="userForm" class="form-row" autocomplete="off">
+          <label class="f">Unique ID<input id="uId" type="text" placeholder="e.g. rajesh" autocapitalize="none" required></label>
+          <label class="f">Name (optional)<input id="uName" type="text" placeholder="e.g. Rajesh (Admin)"></label>
+          <label class="f">Password<input id="uPw" type="password" placeholder="Min 4 chars" minlength="4" required></label>
+          <button class="btn pri" type="submit">Save User</button>
+        </form>
+        <div class="scroll">
+          <table class="tbl" id="userTbl">
+            <thead><tr><th>Unique ID</th><th>Name</th><th>Updated</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="db-note">
+          Default first-time account: ID <strong>admin</strong> / Password <strong>1234</strong>.
+          <span id="dbEngine" style="margin-left:6px"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- DOCKED LIVE BILL SUMMARY SHEET (EXACT MOCKUP) -->
+<section class="live-sheet show" id="liveSheet" aria-label="Live bill summary">
+  <div class="sheet-inner">
+    <div class="sheet-handle"></div>
+    <button type="button" class="sheet-head" id="sheetToggle" aria-expanded="true">
+      <b id="sheetTitle">Live Bill Summary (0 Items, 0 Total Qty)</b>
+      <span class="sheet-chev">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </span>
+    </button>
+    <div class="sheet-lines" id="sheetLines"></div>
+    <div class="grand-bar">
+      <span>Grand Total:</span>
+      <strong id="grand">&#8377;0</strong>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-clear" id="clearBill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+        Clear
+      </button>
+      <button type="button" class="btn-save-print" id="saveBill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Save &amp; Print Bill
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- EDIT BILL META MODAL -->
+<div class="modal-bg" id="metaModal" role="dialog" aria-modal="true" aria-labelledby="metaTitle">
+  <div class="modal-card" style="max-width:360px">
+    <div class="modal-head">
+      <h3 id="metaTitle">Bill Details</h3>
+      <button type="button" class="modal-x" id="metaClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <label class="f" style="margin-bottom:10px">Bill Number<input id="billNo" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label class="f" style="margin-bottom:10px">Date<input id="billDate" type="date"></label>
+      <label class="f">Customer Name<input id="cust" type="text" placeholder="Walk-in / Cash"></label>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn pri" id="metaDone">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW / EDIT SAVED BILL MODAL -->
+<div class="modal-bg" id="billModal" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="bmTitle">Bill #1</h3>
+      <button type="button" class="modal-x" id="bmClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row" style="margin-bottom:8px">
+        <label class="f">Date<input id="bmDate" type="date"></label>
+        <label class="f">Customer<input id="bmCust" type="text" placeholder="Walk-in / Cash"></label>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <select id="bmQuickItem" style="flex:1"></select>
+        <button class="btn" id="bmQuickAdd" type="button">+ Add</button>
+      </div>
+      <div id="bmLines"></div>
+      <div class="grand-bar" style="margin:10px -16px -14px">
+        <span>Grand Total:</span>
+        <strong id="bmTotal">&#8377;0</strong>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="bmCancel">Close</button>
+      <button type="button" class="btn" id="bmPrint">Print</button>
+      <button type="button" class="btn pri" id="bmSave">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- MANUAL QUANTITY INPUT MODAL -->
+<div class="modal-bg" id="qtyModal" role="dialog" aria-modal="true" aria-labelledby="qmTitle">
+  <div class="modal-card" style="max-width:360px">
+    <div class="modal-head">
+      <h3 id="qmTitle">Enter Quantity</h3>
+      <button type="button" class="modal-x" id="qmClose" aria-label="Close">&times;</button>
+    </div>
+    <form id="qtyForm">
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <div class="tile-img" id="qmThumb" style="width:52px;height:52px"></div>
+          <div style="min-width:0;flex:1">
+            <div id="qmName" style="font-weight:800;font-size:15px;color:var(--ink)"></div>
+            <div id="qmRateLbl" style="font-size:12.5px;color:var(--muted);font-weight:600"></div>
+          </div>
+        </div>
+        <div class="form-row" style="margin-bottom:6px;display:grid;grid-template-columns:1.25fr 1fr;gap:8px">
+          <label class="f" style="min-width:0">Quantity (<span id="qmUnit">KG</span>)
+            <input id="qmQty" type="number" min="0" step="any" inputmode="decimal" placeholder="0" required style="font-size:18px;font-weight:800;text-align:center;min-height:46px">
+          </label>
+          <label class="f" style="min-width:0">Rate (&#8377;)
+            <input id="qmRate" type="number" min="0" step="any" inputmode="decimal" placeholder="0" required style="font-size:16px;font-weight:700;text-align:center;min-height:46px">
+          </label>
+        </div>
+        <div class="qty-presets" id="qmPresets"></div>
+        <div class="qty-live-sub" id="qmSub">&#8377;0</div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between">
+        <button type="button" class="btn warn" id="qmRemove" hidden>Remove</button>
+        <div style="display:flex;gap:8px;margin-left:auto">
+          <button type="button" class="btn" id="qmCancel">Cancel</button>
+          <button type="submit" class="btn pri">Save Qty</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- RECEIPT PREVIEW & MOBILE PRINT / SHARE MODAL -->
+<div class="modal-bg" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="rcptTitle">
+  <div class="modal-card" style="max-width:420px">
+    <div class="modal-head">
+      <h3 id="rcptTitle">Bill Receipt</h3>
+      <button type="button" class="modal-x" id="rcptClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="inapp-banner" id="inAppBanner">WhatsApp viewer blocks printing. Tap 'Open in Chrome' or use 'Save Printable Receipt' / 'Mini Printer (RawBT)'.</div>
+      <div class="rcpt-preview-wrap" id="rcptPreviewBox"></div>
+      <p class="rcpt-hint">Open this file in <b>Google Chrome</b> for system printing. For a Bluetooth thermal printer, tap <b>Mini Printer (RawBT)</b> (requires the RawBT app), <b>Share Bill</b>, or <b>Save Printable Receipt</b>.</p>
+    </div>
+    <div class="modal-foot" style="display:block">
+      <div class="rcpt-btns">
+        <button type="button" class="btn pri" id="rcptPrintBtn">Print</button>
+        <button type="button" class="btn" id="rcptBtBtn">Mini Printer (RawBT)</button>
+        <button type="button" class="btn" id="rcptShareBtn">Share Bill</button>
+        <button type="button" class="btn" id="rcptCopyBtn">Copy Text</button>
+        <button type="button" class="btn" id="rcptChromeBtn" style="grid-column:1/3;display:none">Open in Chrome</button>
+        <button type="button" class="btn" id="rcptSaveBtn" style="grid-column:1/3">Save Printable Receipt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
